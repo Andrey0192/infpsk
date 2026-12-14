@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Университеты и студенты</title>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'university_list' %}">Университеты</a>
+    <a href="{% url 'student_list' %}">Студенты</a>
+    <a href="{% url 'admin:index' %}">Администрирование</a>
+  </nav>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

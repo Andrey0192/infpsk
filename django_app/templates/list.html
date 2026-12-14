@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if section == "universities" %}
+    <h1>Университеты</h1>
+    <a href="{% url 'university_create' %}">Добавить университет</a>
+  {% else %}
+    <h1>Студенты</h1>
+    <a href="{% url 'student_create' %}">Добавить студента</a>
+  {% endif %}
+  <ul>
+    {% for item in object_list %}
+      <li><a href="{{ item.get_absolute_url }}">{{ item.full_name }}</a></li>
+    {% empty %}
+      <li>Записей пока нет.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Удалить «{{ record.full_name }}»?</h1>
+  {% if section == "universities" %}
+    <p>Вместе с университетом будут удалены его студенты.</p>
+    {% set endpoint = 'university_detail' %}
+  {% else %}
+    {% set endpoint = 'student_detail' %}
+  {% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Удалить</button>
+    <a href="{{ url_for(endpoint, record_id=record.id) }}">Отмена</a>
+  </form>
+{% endblock %}

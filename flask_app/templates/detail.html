@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ record.full_name }}</h1>
+  {% if section == "universities" %}
+    <dl>
+      <dt>Сокращённое название</dt>
+      <dd>{{ record.short_name }}</dd>
+      <dt>Дата создания</dt>
+      <dd>{{ record.founded_on.strftime('%d.%m.%Y') }}</dd>
+    </dl>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('university_form', record_id=record.id) }}">Изменить</a>
+    {% endif %}
+    <a href="{{ url_for('university_delete', record_id=record.id) }}">Удалить</a>
+  {% else %}
+    <dl>
+      <dt>Дата рождения</dt>
+      <dd>{{ record.birth_date.strftime('%d.%m.%Y') }}</dd>
+      <dt>Университет</dt>
+      <dd><a href="{{ url_for('university_detail', record_id=record.university_id) }}">{{ record.university.full_name }}</a></dd>
+      <dt>Год поступления</dt>
+      <dd>{{ record.enrollment_year }}</dd>
+    </dl>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('student_form', record_id=record.id) }}">Изменить</a>
+    {% endif %}
+    <a href="{{ url_for('student_delete', record_id=record.id) }}">Удалить</a>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if section == "universities" %}
+    <h1>Университеты</h1>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('university_form') }}">Добавить университет</a>
+    {% endif %}
+  {% else %}
+    <h1>Студенты</h1>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('student_form') }}">Добавить студента</a>
+    {% endif %}
+  {% endif %}
+  <ul>
+    {% for record in records %}
+      {% set endpoint = 'university_detail' if section == 'universities' else 'student_detail' %}
+      <li><a href="{{ url_for(endpoint, record_id=record.id) }}">{{ record.full_name }}</a></li>
+    {% else %}
+      <li>Записей пока нет.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
