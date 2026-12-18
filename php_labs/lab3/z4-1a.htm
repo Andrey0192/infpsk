@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Расположение текста</title>
+</head>
+<body>
+<form action="z4-1b.php" method="get">
+    <fieldset>
+        <legend>Горизонтальное расположение</legend>
+        <label><input type="radio" name="align" value="left" checked> слева</label>
+        <label><input type="radio" name="align" value="center"> по центру</label>
+        <label><input type="radio" name="align" value="right"> справа</label>
+    </fieldset>
+    <fieldset>
+        <legend>Вертикальное расположение</legend>
+        <label><input type="checkbox" name="valign[]" value="top"> сверху</label>
+        <label><input type="checkbox" name="valign[]" value="middle"> посередине</label>
+        <label><input type="checkbox" name="valign[]" value="bottom"> внизу</label>
+    </fieldset>
+    <p><button type="submit">Выполнить</button></p>
+</form>
+</body>
+</html>

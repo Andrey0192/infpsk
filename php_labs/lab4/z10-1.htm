@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Таблицы базы study</title>
+</head>
+<body>
+<form action="z10-2.php" method="get">
+    <table cellpadding="5">
+        <thead>
+            <tr><th>Таблица</th><th>Структура</th><th>Содержимое</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Продавцы (sal)</td>
+                <td><input type="checkbox" name="structure[]" value="sal" aria-label="Структура sal"></td>
+                <td><input type="checkbox" name="content[]" value="sal" aria-label="Содержимое sal"></td>
+            </tr>
+            <tr>
+                <td>Покупатели (cust)</td>
+                <td><input type="checkbox" name="structure[]" value="cust" aria-label="Структура cust"></td>
+                <td><input type="checkbox" name="content[]" value="cust" aria-label="Содержимое cust"></td>
+            </tr>
+            <tr>
+                <td>Заказы (ord)</td>
+                <td><input type="checkbox" name="structure[]" value="ord" aria-label="Структура ord"></td>
+                <td><input type="checkbox" name="content[]" value="ord" aria-label="Содержимое ord"></td>
+            </tr>
+        </tbody>
+    </table>
+    <p><button type="submit">Вывести</button></p>
+</form>
+</body>
+</html>
